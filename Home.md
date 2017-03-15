@@ -38,7 +38,8 @@
 |sqliteLOCALpath| /home/user/kado.sqlite| 要備份的SQLiteDB本地目錄
 |wrtierinjection|class$class|Kado提供的Writer Class，以`$`分開
 
-# Account Management
+# [Account Management](https://github.com/chickling/kado/wiki/Account-Management)
+
 # Functions
 
 # View
