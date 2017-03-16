@@ -1,3 +1,4 @@
+# Deploy Kado
 ## Configuration Kado
 * core-site.xml & hdfs-site.xml
 * web.xml
@@ -5,33 +6,32 @@
 * config.yaml
 
 ### core-site.xml & hdfs-site.xml
-* 用來配置hdfs的屬性，將結果或log寫入HDFS中
-* 此部分需依照user自行部署的hdfs環境，將此兩個檔案放入portal\src\main\resources，Kado會自行讀取設定
-
+* The configuration files of your Hadoop service for letting kado records the query results and query logs on your HDFS.
+* Please copy the files from the conf directory of your Hadoop service to portal\src\main\resources.
 ### web.xml
-* 用來配置Web的屬性，這邊有filter來過濾副檔名，另外還有一個是用來配置URL router的路徑
+* The configuration file for web settings. These settings are used to filter the filename extension and to set the URL router.
 
 ### log4j2.xml
-* 配置log4j2的設定，必要設定為`<Property name="smtphost">127.0.0.1</Property>`，使用job report功能時，會需要配置SMTP Server IP
-其他都是user 可以自行定義。
-* 特別注意的，是getLogDir這個appender，請不要移除或更動，此部分是用來進行抓取local log file path的dir
+* The configuration of log4j2. Since the utilities for job report uses the SMTP appenders of log4j2. The configuration of SMTP appender is necessarily needed. 
+* Please do not remove or modify the contents of "getLogDir" appender in log4j2.xml. The appender is used to access the local directory of query logs. Deletion or modification might cause kado be abnormal.  
 
 ### Config.yaml
-* Kado主要的配置檔，其詳細描述如下表：
+* The main configuration file of kado, the properties are listed below.
 
-|Name           | Default Value         | Sescribe
+
+|Name           | Default Value         | Subscribe
 ---|---|---
-|prestoURL      | http://localhost:8080 | Presto Web URL
+|prestoURL      | http://localhost:8080 | The Presto Web URL
 |siteURLBase    | http://localhost:8889 | Kado Web Site URL
-|csvlocalPath   | /home/user/presto_temp| 結果輸出到本地檔案時的目錄
-|csvtmphdfsPath | /tmp/presto-csvtemp   | 結果輸出到HDFS檔案時的目錄 
-|database       | presto_temp           | presto 暫存表的名稱，存在於Hive 中
-|hivepath       | /user/hive/warehouse  | hive的hdfs路徑
-|prestoCatalog  | hive			| 對應到presto設定hive的檔案名稱
-|expiration     | 7			| presto暫存表過期時間
-|deleteLogTTL   | 30                    | Kado log過期時間
-|scheduleLogDir | /logs/Schedule/       | Schedule 打印log的路徑
-|sqliteName     | kado.sqlite		| SQLite DB 名稱
-|sqliteHDFSpath | /tmp                  | 備份到SQLiteDB的HDFS目錄
-|sqliteLOCALpath| /home/user/kado.sqlite| 要備份的SQLiteDB本地目錄
-|wrtierinjection|class$class|Kado提供的Writer Class，以`$`分開
+|csvlocalPath   | /home/user/presto_temp| The local directory for storing query results
+|csvtmphdfsPath | /tmp/presto-csvtemp   | The HDFS directory for storing query results
+|database       | presto_temp           | The temporary table for recording query results in Hive
+|hivepath       | /user/hive/warehouse  | The HDFS directory of Hive
+|prestoCatalog  | hive			| The configuration for connecting Hive by Presto
+|expiration     | 7			| The duration of days for retaining query results in a temporary table.
+|deleteLogTTL   | 30                    | The duration of days for retaining kado logs
+|scheduleLogDir | /logs/Schedule/       | The directory 
+|sqliteName     | kado.sqlite		| The database name of kado in the SQLite
+|sqliteHDFSpath | /tmp                  | The backup directory of SQLite on HDFS
+|sqliteLOCALpath| /home/user/kado.sqlite| The backup directory of SQLite in local machine
+|wrtierinjection|class$class|The writer classes which are supported by kado. Please use '$' to separate different classes in this configuration value.
