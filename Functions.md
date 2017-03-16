@@ -1,11 +1,12 @@
 ## Kado 提供了三種功能
-### Job
-   使用者可以將Presto查詢語句儲存為一個job，以方便之後可以重複使用
-### Schedule
-   使用者可以多個job組合成一個排程，根據job先後順序，在指定的時間啟動
-### Query UI
-   使用者可以即時的進行Presto 查詢
+* ### Job
+  * 使用者可以將Presto查詢語句儲存為一個job，以方便之後可以重複使用
+* ### Schedule
+  * 使用者可以多個job組合成一個排程，根據job先後順序，在指定的時間啟動
+* ### Query UI
+  * 使用者可以即時的進行Presto 查詢
 
+---
 ### Job 分為兩部分
 #### Presto SQL：輸入查詢的語句
 #### Settings：提供了三種結果的呈現方式
@@ -29,6 +30,8 @@
 
 * **SQL Template**
   
+---
+
 ### Schedule 分為三部分
 * **Basic**：包含了schedule名稱、描述、層級、警報功能
   * **Schedule Visibility Level**
@@ -42,6 +45,9 @@
   * Time Cycle：從指定時間開始，每周N跑一次（N=Every day,Sun,Mon,Tue,Wed,Thu,Fri,Sat）
 * **Job to be executed**：指定要排程的job，會依照加入順序執行
   * 只能加入已經建立的job來排程，故須先建立job
+
+---
+
 ### Query UI 分為兩部分
 * **左側欄**：提供了查詢table schema功能
   * select table：可以直接查找presto中現有的table，除了我們建立的暫存表外，提供
