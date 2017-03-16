@@ -7,6 +7,7 @@
   * 使用者可以即時的進行Presto 查詢
 
 ---
+![job_setting](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/job_setting.png)
 ### Job 分為兩部分
 #### Presto SQL：輸入查詢的語句
 #### Settings：提供了三種結果的呈現方式
@@ -31,7 +32,7 @@
 * **SQL Template**
   
 ---
-
+![schedule_setting](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/schedule_setting.png)
 ### Schedule 分為三部分
 * **Basic**：包含了schedule名稱、描述、層級、警報功能
   * **Schedule Visibility Level**
@@ -41,8 +42,8 @@
     * Failure Notification Me：當Schedule執行錯誤時，寄一封給user
 * **Time**：包含了三種排程方式
   * Single Time：指定特定時間的排程
-  * Interval Cycle：從指定時間開始，每N的單位跑一次（N=Minute,Hour,Day）
-  * Time Cycle：從指定時間開始，每周N跑一次（N=Every day,Sun,Mon,Tue,Wed,Thu,Fri,Sat）
+  * Interval Cycle：從指定時間開始，每N個單位跑一次（N = Minute，Hour，Day）
+  * Time Cycle：從指定時間開始，每周N跑一次（N = Every day，Sun，Mon，Tue，Wed，Thu，Fri，Sat）
 * **Job to be executed**：指定要排程的job，會依照加入順序執行
   * 只能加入已經建立的job來排程，故須先建立job
 
