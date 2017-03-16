@@ -1,34 +1,34 @@
-## Kado 提供了四種功能
+## Kado offer four functions/utilities for users to manipulate Presto queries
 * ### Job
-  * 使用者可以將Presto查詢語句儲存為一個job，以方便之後可以重複使用
+  * User can create a kado job to reuse the Presto SQL.
 * ### Schedule
-  * 使用者可以多個job組合成一個排程，根據job先後順序，在指定的時間啟動
+  * User can build a schedule to execute kado jobs, which will be executed in orders, on the specific time. The execution order of jobs and execution time of schedule are decided by user.
 * ### Query UI
-  * 使用者可以即時的進行Presto 查詢
+  * User could submit a Presto SQL directly. 
 * ### Chart
   * 使用者根據job的結果建立Chart，此功能需要在Account裡面勾選才會出現，配合[SQL Template](#sqltemplate)
 ---
 ![job_setting](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/job_setting.png)
-### Job 分為兩部分
-#### Presto SQL：輸入查詢的語句
-#### Settings：提供了三種結果的呈現方式
-* **Basic Setting**：包含了job名稱、描述、層級、警報功能
+### Job
+#### Presto SQL：Input a SQL for querying.
+#### Settings :
+* **Basic Setting**：Included job name、job description、job visibility level and notification
   * **Job Visibility Level**
-    * private：只有自己看的到
-    * public：同群組的看的到
+    * private：only could be checked by job owner
+    * public：could be checked by group members
   * **Notification**
-    * Failure Notification Me：當job執行錯誤時，寄一封給user
+    * Failure Notification Me：Send a notification mail to job owner when the query failed.
   * **Send Report**
-    * Send Report：開啟結果回報功能，每當job成功執行結束，就會將結果寄回給user
-    * Email list：需要回報的user mail
-    * Report Title：郵件主旨
-    * Report Max Row：最多的結果數量
-    * Added Information：附上結果頁面的URL Link
-    * Report While Empty：當結果為0筆資料時，是否要將結果寄回給user
+    * Send Report：Mail the query result as a report to users
+    * Email list：The users who will receive the query result.
+    * Report Title：The title of the mail
+    * Report Max Row：The amounts of records in the mail
+    * Added Information：Attache the URL Link of the result page.
+    * Report While Empty：If on, the report will be sent to the users even the query result is none, vice versa.
 
 * **Result Storage**：將結果寫回檔案系統，名稱格式為`filename@timestamp.csv`
-  * **HDFS**：將結果寫回HDFS中
-  * **Local**：將結果寫回本地，根據配置檔的預設路徑
+  * **HDFS**：Store the results to the HDFS directory.
+  * **Local**：Store the results to the local machine. The directory is be decided in the kado configuration file.
 
 * **<a name="sqltemplate">SQL Template</a>**
   
@@ -51,17 +51,17 @@
 ---
 
 ### Query UI 分為兩部分
-* **左側欄**：提供了查詢table schema功能
+* **Menu at the left side**：提供了查詢table schema功能
   * select table：可以直接查找presto中現有的table，除了我們建立的暫存表外
   * select partition：如果table存在partition，則會在點選table後，顯示partitions
   * Show Sample Data：顯示選擇的table前100比row，讓user預先知道table資料內容
   * Table Schema：顯示選擇的table schema
-* **右查詢階段**：提供輸入查詢語句與執行結果
-  * **上方提供輸入Presto SQL**，以下有幾個地方須注意
-    * count(\*)：請在count(\*) 加入別名，ex：select count(\*) count from table
-    * limit：對於admin不會要求輸入，其他皆會加上預設的limit 100，防止對presto造成壓力
-  * **下方顯示執行進度與結果**，並提供
-    1. 觀看log（當status is Success or Failed才能觀看）
-    2. 強制停止
-    3. 跳轉結果呈現頁面
-    4. 將該次SQL複製到上方查詢輸入框
+* **右查詢階段**：For typing Presto SQL and exhibit the results.
+  * **The input box on the top is for typing Presto SQL**, 
+    * count(\*)：Please type a name after count(\*) when you typing the Presto SQL, ex：select count(\*) count from table
+    * limit：Except the admin, The default amounts of results from kado queries, which are created by other permissions, are only 100. Which means, the queries will be added "limit 100" in the end of the Presto SQL. This strategies is used to lower the pressure on Presto engine. 
+  * **The execution progress and query result will be showed below**, and it offers four utilities. 
+    1. Check the query log（After the job status being success or failed）
+    2. Abort
+    3. Link to the result page of this query
+    4. Copy and past current SQL to the query input box.
