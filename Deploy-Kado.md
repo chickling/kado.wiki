@@ -1,5 +1,3 @@
-# Deploy Kado
-
 ## Configuration Kado
 * core-site.xml & hdfs-site.xml
 * web.xml
