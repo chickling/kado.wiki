@@ -41,6 +41,6 @@
 
 # [Account Management](https://github.com/chickling/kado/wiki/Account-Management)
 
-# Functions
+# [Functions](https://github.com/chickling/kado/wiki/Functions)
 
 # View
