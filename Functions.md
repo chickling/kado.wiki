@@ -6,7 +6,7 @@
 * ### Query UI
   * 使用者可以即時的進行Presto 查詢
 * ### Chart
-  * 使用者可以根據job的結果建立Chart，此功能需要在Account裡面勾選才會出現，配合<a href="#sqltemplate">SQL Template</a>
+  * 使用者可以根據job的結果建立Chart，此功能需要在Account裡面勾選才會出現，配合[SQL Template](#sqltemplate)
 ---
 ![job_setting](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/job_setting.png)
 ### Job 分為兩部分
@@ -30,7 +30,7 @@
   * **HDFS**：將結果寫回HDFS中
   * **Local**：將結果寫回本地，根據配置檔的預設路徑
 
-* **<p id="sqltemplate">SQL Template</p>**
+* **<a name="sqltemplate">SQL Template</a>**
   
 ---
 ![schedule_setting](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/schedule_setting.png)
