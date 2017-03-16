@@ -1,4 +1,5 @@
 
+![overview](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/kado_overview.png)
 # Deploy Kado
 ## Configuration Kado
 * core-site.xml & hdfs-site.xml
