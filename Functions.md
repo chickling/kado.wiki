@@ -51,7 +51,7 @@
 
 ### Query UI 分為兩部分
 * **左側欄**：提供了查詢table schema功能
-  * select table：可以直接查找presto中現有的table，除了我們建立的暫存表外，提供
+  * select table：可以直接查找presto中現有的table，除了我們建立的暫存表外
   * select partition：如果table存在partition，則會在點選table後，顯示partitions
   * Show Sample Data：顯示選擇的table前100比row，讓user預先知道table資料內容
   * Table Schema：顯示選擇的table schema
