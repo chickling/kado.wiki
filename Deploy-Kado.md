@@ -12,7 +12,7 @@
 * The configuration file for web settings. These settings are used to filter the filename extension and to set the URL router.
 
 ### log4j2.xml
-* The configuration of log4j2. Since the utilities for job report uses the SMTP appenders of log4j2. The configuration of SMTP appender is necessarily needed. 
+* The configuration of log4j2. Since the utilities for job report uses the SMTP appenders of log4j2, the configuration of SMTP appender is necessarily needed. 
 * Please do not remove or modify the contents of "getLogDir" appender in log4j2.xml. The appender is used to access the local directory of query logs. Deletion or modification might cause kado be abnormal.  
 
 ### Config.yaml
