@@ -6,7 +6,7 @@
 * ### Query UI
   * 使用者可以即時的進行Presto 查詢
 * ### Chart
-  * 使用者可以根據job的結果建立Chart，此功能需要在Account裡面勾選才會出現，配合[SQL Template](#sqltemplate)
+  * 使用者根據job的結果建立Chart，此功能需要在Account裡面勾選才會出現，配合[SQL Template](#sqltemplate)
 ---
 ![job_setting](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/job_setting.png)
 ### Job 分為兩部分
