@@ -1,11 +1,12 @@
-## Kado 提供了三種功能
+## Kado 提供了四種功能
 * ### Job
   * 使用者可以將Presto查詢語句儲存為一個job，以方便之後可以重複使用
 * ### Schedule
   * 使用者可以多個job組合成一個排程，根據job先後順序，在指定的時間啟動
 * ### Query UI
   * 使用者可以即時的進行Presto 查詢
-
+* ### Chart
+  * 使用者可以根據job的結果建立Chart，此功能需要在Account裡面勾選才會出現，配合 [[SQL Template|sql-template]]
 ---
 ![job_setting](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/job_setting.png)
 ### Job 分為兩部分
