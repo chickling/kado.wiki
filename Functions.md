@@ -1,5 +1,4 @@
-## Kado offer five functions/utilities for users to manipulate Presto queries
-可以改成"提供以下"，而不要用5個的方式嗎。哈
+## Kado offer the following functions/utilities for users to manipulate Presto queries
 * ### Job
   * User can create a kado job to reuse the Presto SQL.
 * ### Schedule
@@ -13,7 +12,7 @@
 * ### Status
   * 使用者可在此觀看job狀態（運行中/歷史紀錄）
 ---
-![job_setting](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/job_setting.png)
+
 ### Job
 #### Presto SQL：Input a SQL for querying.
 #### Settings :
@@ -35,10 +34,13 @@
   * **HDFS**：Store the results to the HDFS directory.
   * **Local**：Store the results to the local machine. The directory is be decided in the kado configuration file.
 
+![job_setting](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/job_setting.png)
+
 * **SQL Template** ：User can customize the template
- 
+
+![sql_template](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/sql_template.png)
+
 ---
-![schedule_setting](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/schedule_setting.png)
 ### Schedule 分為三部分
 * **Basic**：包含了schedule名稱、描述、層級、警報功能
   * **Schedule Visibility Level**
@@ -53,8 +55,9 @@
 * **Job to be executed**：指定要排程的job，會依照加入順序執行
   * 只能加入已經建立的job來排程，故須先建立job
 
----
+![schedule_setting](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/schedule_setting.png)
 
+---
 ### Query UI 分為兩部分
 * **Menu at the left side**：提供了查詢table schema功能
   * select table：可以直接查找presto中現有的table，除了我們建立的暫存表外
@@ -71,24 +74,30 @@
     3. Link to the result page of this query
     4. Copy and past current SQL to the query input box.
 
+![query ui](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/query_ui.png)
+
 ---
 ### Chart 
-* Chart Setting：
+* **Chart Setting**：
   * Line Chart：需指定X、Y軸來畫出圖形，Y軸部分須為數值
   * Bar Chart：需指定X、Y軸來畫出圖形，Y軸部分須為數值
   * Pie Chart：需指定2個以上欄位，才能畫出比較圖
-  
+
+![chart](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/chart.png)  
+
 ---
 ### URL Builder
-* Builder Setting
+* **Builder Setting**
   * Next Step after completion
     * 可以選擇輸出的結果為table or chart
   * Use SQL template
     * 可以在最後產生的URL中設定sql template的值
 
+<img src="https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/urlBuilder.png" width="700">
+
 ---
 ### Status
-* jobinfo：顯示job結果
+* **jobinfo**：顯示job結果
   * Result：顯示結果比數，並提供View Result or Chart呈現結果
   * Run SQL：顯示實際在Presto中實行的SQL語句
   * info：顯示job的資訊
@@ -97,6 +106,12 @@
     * Presto ID：可以跳轉到Presto所提供，每個執行動作的顯示頁面
     * Save Type：自動儲存結果的目的資料端
   * Running Log：job在後端執行的過程
-* Result Viewer：將結果以表格呈現，並提供下載
+
+![jobinfo](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/job_indo.png)  
+
+* **Result Viewer**：將結果以表格呈現，並提供下載
+
+![result_table](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/result_table.png)  
+
   
       
