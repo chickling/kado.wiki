@@ -1,4 +1,5 @@
 ## Kado offer five functions/utilities for users to manipulate Presto queries
+可以改成"提供以下"，而不要用5個的方式嗎。哈
 * ### Job
   * User can create a kado job to reuse the Presto SQL.
 * ### Schedule
@@ -6,9 +7,11 @@
 * ### Query UI
   * User could submit a Presto SQL directly. 
 * ### Chart
-  * 使用者根據job的結果建立Chart，此功能需要在Account裡面勾選才會出現
+  * 使用者根據job的結果建立Chart，此功能需要在Account裡面勾選才會出現，提供視覺化的效果呈現
 * ### URL Builder
   * 使用者可以在job上建立一個即時的查詢，並把查詢的語句建立成一個URL，分享給其他人觀看
+* ### Status
+  * 使用者可在此觀看job狀態（運行中/歷史紀錄）
 ---
 ![job_setting](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/job_setting.png)
 ### Job
@@ -16,8 +19,8 @@
 #### Settings :
 * **Basic Setting**：Included job name、job description、job visibility level and notification
   * **Job Visibility Level**
-    * private：only could be checked by job owner
-    * public：could be checked by group members
+    * private：only could be checked by group members
+    * public：could be checked every one
   * **Notification**
     * Failure Notification Me：Send a notification mail to job owner when the query failed.
   * **Send Report**
@@ -39,8 +42,8 @@
 ### Schedule 分為三部分
 * **Basic**：包含了schedule名稱、描述、層級、警報功能
   * **Schedule Visibility Level**
-    * private：只有自己看的到
-    * public：同群組的看的到
+    * private：only could be checked by group members
+    * public：could be checked every one
   * **Notification**
     * Failure Notification Me：當Schedule執行錯誤時，寄一封給user
 * **Time**：包含了三種排程方式
@@ -69,20 +72,31 @@
     4. Copy and past current SQL to the query input box.
 
 ---
-
-### Chart ：提供視覺化的效果呈現
+### Chart 
 * Chart Setting：
   * Line Chart：需指定X、Y軸來畫出圖形，Y軸部分須為數值
   * Bar Chart：需指定X、Y軸來畫出圖形，Y軸部分須為數值
   * Pie Chart：需指定2個以上欄位，才能畫出比較圖
   
 ---
-
-### URL Builder：使用URL分享結果資訊
+### URL Builder
 * Builder Setting
   * Next Step after completion
     * 可以選擇輸出的結果為table or chart
   * Use SQL template
     * 可以在最後產生的URL中設定sql template的值
 
+---
+### Status
+* jobinfo：顯示job結果
+  * Result：顯示結果比數，並提供View Result or Chart呈現結果
+  * Run SQL：顯示實際在Presto中實行的SQL語句
+  * info：顯示job的資訊
+    * Level：job觀看等級，根據job當初設定的private or public決定 
+    * Log：顯示log存放在HDFS中的路徑
+    * Presto ID：可以跳轉到Presto所提供，每個執行動作的顯示頁面
+    * Save Type：自動儲存結果的目的資料端
+  * Running Log：job在後端執行的過程
+* Result Viewer：將結果以表格呈現，並提供下載
+  
       
