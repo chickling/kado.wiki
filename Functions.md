@@ -1,4 +1,4 @@
-## Kado offer four functions/utilities for users to manipulate Presto queries
+## Kado offer five functions/utilities for users to manipulate Presto queries
 * ### Job
   * User can create a kado job to reuse the Presto SQL.
 * ### Schedule
@@ -6,7 +6,9 @@
 * ### Query UI
   * User could submit a Presto SQL directly. 
 * ### Chart
-  * 使用者根據job的結果建立Chart，此功能需要在Account裡面勾選才會出現，配合[SQL Template](#sqltemplate)
+  * 使用者根據job的結果建立Chart，此功能需要在Account裡面勾選才會出現
+* ### URL Builder
+  * 使用者可以在job上建立一個即時的查詢，並把查詢的語句建立成一個URL，分享給其他人觀看
 ---
 ![job_setting](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/job_setting.png)
 ### Job
@@ -30,8 +32,8 @@
   * **HDFS**：Store the results to the HDFS directory.
   * **Local**：Store the results to the local machine. The directory is be decided in the kado configuration file.
 
-* **<a name="sqltemplate">SQL Template</a>**
-  
+* **SQL Template** ：User can customize the template
+ 
 ---
 ![schedule_setting](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/schedule_setting.png)
 ### Schedule 分為三部分
@@ -65,3 +67,22 @@
     2. Abort
     3. Link to the result page of this query
     4. Copy and past current SQL to the query input box.
+
+---
+
+### Chart 
+* Chart Setting：
+  * Line Chart：需指定X、Y軸來畫出圖形，Y軸部分須為數值
+  * Bar Chart：需指定X、Y軸來畫出圖形，Y軸部分須為數值
+  * Pie Chart：需指定2個以上欄位，才能畫出比較圖
+  
+---
+
+### URL Builder
+* Builder Setting
+  * Next Step after completion
+    * 可以選擇輸出的結果為table or chart
+  * Use SQL template
+    * 可以在最後產生的URL中設定sql template的值
+
+      
