@@ -1,4 +1,4 @@
-# Kado對於權限部分，可以參考下表
+# Kado Permissions
 
 * User：A user could be one of the permissions, which are Admin、Manager and General .
 * Group : Each user only belongs to one group.
