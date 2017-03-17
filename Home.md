@@ -5,5 +5,3 @@
 # [Account Management](https://github.com/chickling/kado/wiki/Account-Management)
 
 # [Functions](https://github.com/chickling/kado/wiki/Functions)
-
-# View
