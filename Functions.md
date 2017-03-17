@@ -70,7 +70,7 @@
 
 ---
 
-### Chart 
+### Chart ：提供視覺化的效果呈現
 * Chart Setting：
   * Line Chart：需指定X、Y軸來畫出圖形，Y軸部分須為數值
   * Bar Chart：需指定X、Y軸來畫出圖形，Y軸部分須為數值
@@ -78,7 +78,7 @@
   
 ---
 
-### URL Builder
+### URL Builder：使用URL分享結果資訊
 * Builder Setting
   * Next Step after completion
     * 可以選擇輸出的結果為table or chart
