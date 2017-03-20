@@ -51,9 +51,9 @@
 * **Time**：There are three different ways to schedule jobs.
   * Single Time：For executing the jobs in the specific time
   * Interval Cycle：For executing the jobs repeatedly every N minutes/hours/days 
-  * Time Cycle：從指定時間開始，每周N跑一次（N = Every day，Sun，Mon，Tue，Wed，Thu，Fri，Sat）
-* **Job to be executed**：指定要排程的job，會依照加入順序執行
-  * 只能加入已經建立的job來排程，故須先建立job
+  * Time Cycle：For executing the jobs repeatedly every days or on the day in week (Sun，Mon，Tue，Wed，Thu，Fri，Sat)
+* **Job to be executed**：To specify the jobs which will be executed in orders in this schedule.
+  * The Presto query which is intended be scheduled, must be created as a job in advance.
 
 ![schedule_setting](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/schedule_setting.png)
 
