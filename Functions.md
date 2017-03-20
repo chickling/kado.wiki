@@ -1,16 +1,16 @@
 ## Kado offer the following functions/utilities for users to manipulate Presto queries
 * ### Job
-  * User can create a kado job to reuse the Presto SQL.
+  * For creating a kado job to reuse the Presto SQL.
 * ### Schedule
-  * User can build a schedule to execute kado jobs, which will be executed in orders, on the specific time. The execution order of jobs and execution time of schedule are decided by user.
+  * For building a schedule to execute kado jobs, which will be executed in orders, on the specific time. The execution order of jobs and execution time of schedule are decided by user.
 * ### Query UI
-  * User could submit a Presto SQL directly. 
+  * To provide a interface for user submitting a Presto SQL directly
 * ### Chart
-  * 使用者根據job的結果建立Chart，此功能需要在Account裡面勾選才會出現，提供視覺化的效果呈現
+  * For building a chart to express the query result, this function can be active in the account page (chart builder).
 * ### URL Builder
-  * 使用者可以在job上建立一個即時的查詢，並把查詢的語句建立成一個URL，分享給其他人觀看
+  * For building a URL link which depends on the query
 * ### Status
-  * 使用者可在此觀看job狀態（運行中/歷史紀錄）
+  * To check the execution status of the job
 ---
 
 ### Job
@@ -30,7 +30,7 @@
     * Added Information：Attache the URL Link of the result page.
     * Report While Empty：If on, the report will be sent to the users even the query result is none, vice versa.
 
-* **Result Storage**：將結果寫回檔案系統，名稱格式為`filename@timestamp.csv`
+* **Result Storage**：The result will be recorded in file system. The name of file will be formatted as `filename@timestamp.csv`
   * **HDFS**：Store the results to the HDFS directory.
   * **Local**：Store the results to the local machine. The directory is be decided in the kado configuration file.
 
@@ -41,16 +41,16 @@
 ![sql_template](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/sql_template.png)
 
 ---
-### Schedule 分為三部分
-* **Basic**：包含了schedule名稱、描述、層級、警報功能
+### Schedule 
+* **Basic**：The necessary functions
   * **Schedule Visibility Level**
     * private：only could be checked by group members
     * public：could be checked every one
   * **Notification**
-    * Failure Notification Me：當Schedule執行錯誤時，寄一封給user
-* **Time**：包含了三種排程方式
-  * Single Time：指定特定時間的排程
-  * Interval Cycle：從指定時間開始，每N個單位跑一次（N = Minute，Hour，Day）
+    * Failure Notification Me：Send a notification mail to users when the execution of schedule is filed.
+* **Time**：There are three different ways to schedule jobs.
+  * Single Time：For executing the jobs in the specific time
+  * Interval Cycle：For executing the jobs repeatedly every N minutes/hours/days 
   * Time Cycle：從指定時間開始，每周N跑一次（N = Every day，Sun，Mon，Tue，Wed，Thu，Fri，Sat）
 * **Job to be executed**：指定要排程的job，會依照加入順序執行
   * 只能加入已經建立的job來排程，故須先建立job
