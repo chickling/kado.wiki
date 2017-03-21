@@ -89,9 +89,9 @@
 ### URL Builder
 * **Builder Setting**
   * Next Step after completion
-    * 可以選擇輸出的結果為table or chart
+    * Choose the express way of the job result
   * Use SQL template
-    * 可以在最後產生的URL中設定sql template的值
+    * For Identifying the parameter of SQL template in the URL link
 
 <img src="https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/urlBuilder.png" width="700">
 
@@ -109,8 +109,7 @@
 
 ![jobinfo](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/job_indo.png)  
 
-* **Result Viewer**：將結果以表格呈現，並提供下載
-
+* **Result Viewer**：To express the result in a table, and offering the 
 ![result_table](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/result_table.png)  
 
   
