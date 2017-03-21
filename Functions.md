@@ -58,13 +58,13 @@
 ![schedule_setting](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/schedule_setting.png)
 
 ---
-### Query UI 分為兩部分
-* **Menu at the left side**：提供了查詢table schema功能
-  * select table：可以直接查找presto中現有的table，除了我們建立的暫存表外
-  * select partition：如果table存在partition，則會在點選table後，顯示partitions
-  * Show Sample Data：顯示選擇的table前100比row，讓user預先知道table資料內容
-  * Table Schema：顯示選擇的table schema
-* **右查詢階段**：For typing Presto SQL and exhibit the results.
+### Query UI 
+* **Menu at the left side**：For checking the table schema.
+  * select table：For selecting the Presto table
+  * select partition：For exhibiting the partitions of the selected table.
+  * Show Sample Data：For exhibiting the top 100 records in the selected table
+  * Table Schema：For exhibiting the schema of the selected table.
+* **Query (right side)**：For typing Presto SQL and exhibit the results.
   * **The input box on the top is for typing Presto SQL**, 
     * count(\*)：Please type a name after count(\*) when you typing the Presto SQL, ex：select count(\*) count from table
     * limit：Except the admin, The default amounts of results from kado queries, which are created by other permissions, are only 100. Which means, the queries will be added "limit 100" in the end of the Presto SQL. This strategies is used to lower the pressure on Presto engine. 
@@ -79,9 +79,9 @@
 ---
 ### Chart 
 * **Chart Setting**：
-  * Line Chart：需指定X、Y軸來畫出圖形，Y軸部分須為數值
-  * Bar Chart：需指定X、Y軸來畫出圖形，Y軸部分須為數值
-  * Pie Chart：需指定2個以上欄位，才能畫出比較圖
+  * Line Chart：Need to specify the X、Y axis, the value type of Y axis should be numeric
+  * Bar Chart：Need to specify the X、Y axis, the value type of Y axis should be numeric
+  * Pie Chart：Need to specify more than two columns to draw a pie chart
 
 ![chart](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/chart.png)  
 
@@ -97,15 +97,15 @@
 
 ---
 ### Status
-* **jobinfo**：顯示job結果
-  * Result：顯示結果比數，並提供View Result or Chart呈現結果
-  * Run SQL：顯示實際在Presto中實行的SQL語句
-  * info：顯示job的資訊
-    * Level：job觀看等級，根據job當初設定的private or public決定 
-    * Log：顯示log存放在HDFS中的路徑
-    * Presto ID：可以跳轉到Presto所提供，每個執行動作的顯示頁面
+* **jobinfo**：To show the job result
+  * Result：For showing the amounts of records of the job result and offering the options to express result (Table/Chart)
+  * Run SQL：For exhibiting the Presto SQL of the job
+  * info：For exhibiting the job info
+    * Level：The visibility level of job
+    * Log：The HDFS directory for storing job logs
+    * Presto ID：可以跳轉到Presto所提供，每個執行動作的顯示頁面 ()
     * Save Type：自動儲存結果的目的資料端
-  * Running Log：job在後端執行的過程
+  * Running Log：The progress of executing job
 
 ![jobinfo](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/job_indo.png)  
 
