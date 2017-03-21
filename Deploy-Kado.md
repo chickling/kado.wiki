@@ -35,3 +35,4 @@
 |sqliteHDFSpath | /tmp                  | The backup directory of SQLite on HDFS
 |sqliteLOCALpath| /home/user/kado.sqlite| The backup directory of SQLite in local machine
 |wrtierinjection|class$class|The writer classes which are supported by kado. Please use '$' to separate different classes in this configuration value.
+|downloadToken|sha256 string|The user define token string for download result
