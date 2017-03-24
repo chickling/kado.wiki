@@ -103,9 +103,9 @@
   * info：For exhibiting the job info
     * Level：The visibility level of job
     * Log：The HDFS directory for storing job logs
-    * Presto ID：可以跳轉到Presto所提供，每個執行動作的顯示頁面 ()
-    * Save Type：自動儲存結果的目的資料端
-  * Running Log：The progress of executing job
+    * Presto ID：To link to the original web page of Presto service
+    * Save Type：The type of destination storage for query results, there are HDFS and local file system could be specified.
+    * Running Log：The progress of executing job
 
 ![jobinfo](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/job_indo.png)  
 
