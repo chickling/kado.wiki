@@ -31,7 +31,6 @@
     * Report While Empty：If on, the report will be sent to the users even the query result is none, vice versa.
 
 * **Result Storage**：The result will be recorded in file system. The name of file will be formatted as `filename@timestamp.csv`
-  * **HDFS**：Store the results to the HDFS directory.
   * **Local**：Store the results to the local machine. The directory is be decided in the kado configuration file.
 
 ![job_setting](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/job_setting.png)
@@ -102,9 +101,9 @@
   * Run SQL：For exhibiting the Presto SQL of the job
   * info：For exhibiting the job info
     * Level：The visibility level of job
-    * Log：The HDFS directory for storing job logs
+    * Log：The Local directory for storing job logs
     * Presto ID：To link to the original web page of Presto service
-    * Save Type：The type of destination storage for query results, there are HDFS and local file system could be specified.
+    * Save Type：The type of destination storage for query results
     * Running Log：The progress of executing job
 
 ![jobinfo](https://raw.githubusercontent.com/wiki/chickling/kado/doc/images/job_indo.png)  
